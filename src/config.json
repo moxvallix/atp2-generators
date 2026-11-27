@@ -111,14 +111,14 @@
     {
       "id": "unjank:item_source",
       "url": "unjank/item_source",
-      "path": "unjank",
+      "path": "unjank/item_source",
       "tags": ["unjank"],
       "dependency": "unjank"
     },
     {
       "id": "unjank:creative_tab",
       "url": "unjank/creative_tab",
-      "path": "unjank",
+      "path": "unjank/creative_tab",
       "tags": ["unjank"],
       "dependency": "unjank"
     }
