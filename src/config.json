@@ -1281,6 +1281,20 @@
       "path": "ars_nouveau",
       "tags": ["partners"],
       "dependency": "ars_nouveau"
+    },
+    {
+      "id": "unjank:item_source",
+      "url": "unjank/item_source",
+      "path": "unjank",
+      "tags": ["partners"],
+      "dependency": "unjank"
+    },
+    {
+      "id": "unjank:creative_tab",
+      "url": "unjank/creative_tab",
+      "path": "unjank",
+      "tags": ["partners"],
+      "dependency": "unjank"
     }
   ],
   "legacyGuides": [

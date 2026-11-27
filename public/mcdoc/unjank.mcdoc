@@ -1,0 +1,49 @@
+use ::java::data::advancement::predicate::ItemPredicate
+use ::java::util::text::Text
+use ::java::world::component::DataComponentPatch
+
+// Item Sources
+enum(string) ItemSourceEntryType {
+	Item = "unjank:item",
+	Loot = "unjank:loot",
+	Group = "unjank:group"
+}
+
+struct ItemSourceEntry {
+	type: ItemSourceEntryType,
+	...unjank:item_source_entry[[type]],
+}
+
+struct ItemSource {
+	...ItemSourceEntry,
+	after?: (ItemPredicate),
+	operator?: boolean
+}
+
+struct UnjankItem {
+	id: #[id="item"] string,
+	components?: DataComponentPatch
+}
+
+dispatch minecraft:resource[unjank:item_source] to ItemSource
+
+dispatch unjank:item_source_entry[unjank:item] to struct {
+	...UnjankItem
+}
+
+dispatch unjank:item_source_entry[unjank:loot] to struct {
+	loot: #[id="loot_table"] string
+}
+
+dispatch unjank:item_source_entry[unjank:group] to struct {
+	items: (string | [ItemSourceEntry])
+}
+
+// Creative Tabs
+struct CreativeTab {
+	icon: UnjankItem,
+	title: Text,
+	items: [string]
+}
+
+dispatch minecraft:resource[unjank:creative_tab] to CreativeTab
