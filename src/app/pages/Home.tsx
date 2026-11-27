@@ -1,4 +1,4 @@
-import { BtnLink, Footer, GeneratorList } from '../components/index.js'
+import { Footer, GeneratorList } from '../components/index.js'
 import { useLocale, useTitle } from '../contexts/index.js'
 
 interface Props {
@@ -11,7 +11,7 @@ export function Home({}: Props) {
 	return <main class="flex min-h-screen">
 		<div class="flex flex-col grow justify-between gap-4 p-4 max-w-[960px] mx-auto">
 			<GeneratorList limit={8} predicate={gen => !gen.tags?.includes('partners')} extra={<>
-				<BtnLink icon="link_external" label={locale('modded')} link="/partners/" tabIndex={-1} />
+				{/* <BtnLink icon="link_external" label={locale('modded')} link="/partners/" tabIndex={-1} /> */}
 			</>} />
 			<Footer />
 		</div>

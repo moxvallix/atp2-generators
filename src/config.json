@@ -121,6 +121,20 @@
       "path": "unjank/creative_tab",
       "tags": ["unjank"],
       "dependency": "unjank"
+    },
+    {
+      "id": "ncrs:cosmetics_pool",
+      "url": "ncrs/cosmetics_pool",
+      "path": "ncrs/cosmetics_pool",
+      "tags": ["ncrs"],
+      "dependency": "ncrs"
+    },
+    {
+      "id": "ncrs:cosmetic",
+      "url": "ncrs/cosmetic",
+      "path": "ncrs/cosmetic",
+      "tags": ["ncrs"],
+      "dependency": "ncrs"
     }
   ],
   "legacyGuides": [

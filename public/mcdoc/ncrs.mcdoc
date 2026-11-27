@@ -1,0 +1,55 @@
+use ::java::data::advancement::predicate::ItemPredicate
+use ::java::data::loot::function::SetCustomModelData
+use ::java::data::util::SoundEventRef
+use ::java::util::text::Text
+use ::java::world::component::DataComponentPatch
+
+// General
+enum(string) Rarity {
+	Common = "common",
+	Rare = "rare",
+	Epic = "epic",
+	Mythic = "mythic",
+}
+
+// Cosmetics
+enum(string) CosmeticSupports {
+	Head = "head",
+	Chest = "chest",
+	Legs = "legs",
+	Feet = "feet",
+}
+
+struct CosmeticModel {
+	id: #[id(registry="item_definition")] string,
+	data?: minecraft:data_component[custom_model_data],
+	override_equipment?: boolean
+}
+
+struct CosmeticEquipment {
+	id: #[id="equipment"] string,
+	sound?: SoundEventRef
+}
+
+struct Cosmetic {
+	name?: Text,
+	description?: [Text],
+	supports: [CosmeticSupports],
+	rarity: Rarity,
+	model?: CosmeticModel,
+	equipment?: CosmeticEquipment
+}
+
+
+// Cosmetics Registry
+struct CosmeticsPoolEntry {
+	id: string,
+	name: Text,
+	model: string,
+	cosmetic: Cosmetic
+}
+
+dispatch minecraft:resource[ncrs:cosmetic] to Cosmetic
+
+type CosmeticsPool = [CosmeticsPoolEntry]
+dispatch minecraft:resource[ncrs:cosmetics_pool] to CosmeticsPool
