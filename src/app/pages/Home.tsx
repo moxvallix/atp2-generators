@@ -1,6 +1,5 @@
 import { useMemo } from 'preact/hooks'
-import supporters from '../../supporters.json'
-import { BtnLink, Card, ChangelogEntry, Footer, GeneratorList, Giscus, ToolCard, ToolGroup } from '../components/index.js'
+import { BtnLink, Card, ChangelogEntry, Footer, GeneratorList, ToolCard, ToolGroup } from '../components/index.js'
 import { WhatsNewTime } from '../components/whatsnew/WhatsNewTime.jsx'
 import { useLocale, useTitle } from '../contexts/index.js'
 import { useAsync } from '../hooks/useAsync.js'
@@ -14,23 +13,11 @@ export function Home({}: Props) {
 	const { locale } = useLocale()
 	useTitle(locale('title.home'))
 
-	return <main>
-		<div class="grid gap-4 p-4 max-w-[960px] mx-auto">
+	return <main class="flex min-h-screen">
+		<div class="flex flex-col grow justify-between gap-4 p-4 max-w-[960px] mx-auto">
 			<GeneratorList limit={8} predicate={gen => !gen.tags?.includes('partners')} extra={<>
 				<BtnLink icon="link_external" label={locale('modded')} link="/partners/" tabIndex={-1} />
 			</>} />
-			<div class="grid md:grid-cols-2 gap-2">
-				<div class="flex flex-col gap-2">
-					<Versions />
-					<Changelog />
-				</div>
-				<div class="flex flex-col gap-2">
-					<Tools />
-					<WhatsNew />
-				</div>
-			</div>
-			<Supporters />
-			<Giscus />
 			<Footer />
 		</div>
 	</main>
@@ -103,17 +90,4 @@ function WhatsNew() {
 	return <ToolGroup title={locale('whats_new')} link="/whats-new/" titleIcon="megaphone">
 		{items?.slice(0, 3).map(item => <Card link="/whats-new/" overlay={<WhatsNewTime item={item} short={true} />}>{item.title}</Card>)}
 	</ToolGroup>
-}
-
-function Supporters() {
-	return <div class="contributors">
-		<h3>Supporters</h3>
-		<div class="contributors-list">
-			{supporters.map((s) =>
-				<a class="tooltipped tip-se" href={s.url} target="_blank" aria-label={s.name}>
-					<img width="48" height="48" src={s.avatar} alt={s.name} loading="lazy" />
-				</a>
-			)}
-		</div>
-	</div>
 }
