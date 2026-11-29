@@ -20,6 +20,12 @@ enum(string) CosmeticSupports {
 	Feet = "feet",
 }
 
+struct CosmeticItem {
+	name: Text,
+	description?: [Text],
+	model: #[id(registry="item_definition")] string
+}
+
 struct CosmeticModel {
 	id: #[id(registry="item_definition")] string,
 	data?: minecraft:data_component[custom_model_data],
@@ -35,21 +41,9 @@ struct Cosmetic {
 	name?: Text,
 	supports: [CosmeticSupports],
 	rarity: Rarity,
+	item?: CosmeticItem,
 	model?: CosmeticModel,
 	equipment?: CosmeticEquipment
 }
 
-
-// Cosmetics Registry
-struct CosmeticsPoolEntry {
-	id: string,
-	name: Text,
-	description?: [Text],
-	model: string,
-	cosmetic: Cosmetic
-}
-
 dispatch minecraft:resource[ncrs:cosmetic] to Cosmetic
-
-type CosmeticsPool = [CosmeticsPoolEntry]
-dispatch minecraft:resource[ncrs:cosmetics_pool] to CosmeticsPool
