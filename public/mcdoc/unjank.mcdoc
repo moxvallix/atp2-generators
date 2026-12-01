@@ -87,7 +87,7 @@ struct RecipeCategory {
 	menu_type: MenuType,
 	title: Text,
 	icon: UnjankItemSourceReference,
-	workstations: UnjankItemSourceTaggableReference,
+	workstations: (string | [string]),
 	background: MenuBackground,
 	slots: struct {
 		[#[item_slots] string]: MenuSlot
