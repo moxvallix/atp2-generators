@@ -101,9 +101,9 @@ dispatch minecraft:resource[unjank:recipe_category] to RecipeCategory
 struct RecipeSlot {
 	source: UnjankItemSourceTaggableReference,
 	match?: struct {
-		items: (#[id(registry="item",tags="allowed")] string | [#[id="item"] string]),
-		components: DataComponentExactPredicate,
-		predicates: DataComponentPredicate
+		items?: (#[id(registry="item",tags="allowed")] string | [#[id="item"] string]),
+		components?: DataComponentExactPredicate,
+		predicates?: DataComponentPredicate
 	},
 	count?: int
 }
