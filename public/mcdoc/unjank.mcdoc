@@ -24,8 +24,10 @@ struct ItemSource {
 }
 
 struct UnjankItem {
-	id: #[id="item"] string,
-	components?: DataComponentPatch
+	item: struct {
+		id: #[id="item"] string,
+		components?: DataComponentPatch
+	}
 }
 
 dispatch minecraft:resource[unjank:item_source] to ItemSource
