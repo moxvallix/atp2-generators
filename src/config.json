@@ -123,6 +123,20 @@
       "dependency": "unjank"
     },
     {
+      "id": "unjank:recipe_category",
+      "url": "unjank/recipe_category",
+      "path": "unjank/recipe_category",
+      "tags": ["unjank"],
+      "dependency": "unjank"
+    },
+    {
+      "id": "unjank:recipe",
+      "url": "unjank/recipe",
+      "path": "unjank/recipe",
+      "tags": ["unjank"],
+      "dependency": "unjank"
+    },
+    {
       "id": "ncrs:cosmetic",
       "url": "ncrs/cosmetic",
       "path": "ncrs/cosmetic",

@@ -187,6 +187,8 @@
   "generator.trim_pattern": "Trim Pattern",
   "generator.unjank:creative_tab": "Unjank: Creative Tab",
   "generator.unjank:item_source": "Unjank: Item Source",
+  "generator.unjank:recipe_category": "Unjank: Recipe Category",
+  "generator.unjank:recipe": "Unjank: Recipe",
   "generator.villager_trade": "Villager Trade",
   "generator.wolf_sound_variant": "Wolf Sound Variant",
   "generator.wolf_variant": "Wolf Variant",

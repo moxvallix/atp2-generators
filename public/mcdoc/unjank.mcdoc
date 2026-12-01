@@ -1,6 +1,9 @@
 use ::java::data::advancement::predicate::ItemPredicate
 use ::java::util::text::Text
 use ::java::world::component::DataComponentPatch
+use ::java::world::component::DataComponentPredicate
+use ::java::world::component::DataComponentExactPredicate
+use ::java::world::component::block::ContainerSlot
 
 // Item Sources
 enum(string) ItemSourceEntryType {
@@ -47,3 +50,67 @@ struct CreativeTab {
 }
 
 dispatch minecraft:resource[unjank:creative_tab] to CreativeTab
+
+// JEI
+enum(string) MenuType {
+	Hopper = "minecraft:hopper",
+	Furnace = "minecraft:furnace",
+	Blast_Furnace = "minecraft:blast_furnace",
+	Smoker = "minecraft:smoker",
+	Shulker_Box = "minecraft:shulker_box",
+	Generic_3x3 = "minecraft:generic_3x3",
+	Generic_9x3 = "minecraft:generic_9x3",
+	Generic_9x6 = "minecraft:generic_9x6",
+}
+
+struct MenuBackground {
+	texture: string,
+	texture_width: int,
+	texture_height: int,
+	u: int,
+	v: int,
+	width: int,
+	height: int
+}
+
+struct MenuSlot {
+	role: enum(string) {Input = "input", Output = "output"},
+	x: int,
+	y: int,
+	slot?: int
+}
+
+type UnjankItemSourceReference = (#[id="unjank:item_source"] string | ItemSource)
+type UnjankItemSourceTaggableReference = (#[id(registry="unjank:item_source", tags="allowed")] string | ItemSource)
+
+struct RecipeCategory {
+	menu_type: MenuType,
+	title: Text,
+	icon: UnjankItemSourceReference,
+	workstations: UnjankItemSourceTaggableReference,
+	background: MenuBackground,
+	slots: struct {
+		[#[item_slots] string]: MenuSlot
+	}
+}
+
+dispatch minecraft:resource[unjank:recipe_category] to RecipeCategory
+
+struct RecipeSlot {
+	source: UnjankItemSourceTaggableReference,
+	match: struct {
+		items: (#[id(registry="item",tags="allowed")] string | [#[id="item"] string]),
+		components: DataComponentExactPredicate,
+		predicates: DataComponentPredicate
+	},
+	count?: int
+}
+
+struct Recipe {
+	category: #[id="unjank:recipe_category"] string,
+	slots: struct {
+		[#[item_slots] string]: RecipeSlot
+	}
+}
+
+dispatch minecraft:resource[unjank:recipe] to Recipe
