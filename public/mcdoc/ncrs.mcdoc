@@ -34,7 +34,8 @@ struct CosmeticModel {
 
 struct CosmeticEquipment {
 	id: #[id="equipment"] string,
-	sound?: SoundEventRef
+	sound?: SoundEventRef,
+	overlay?: #[id="texture"] string
 }
 
 struct Cosmetic {
